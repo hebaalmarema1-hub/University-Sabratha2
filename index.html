@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>ورشة الكتف</title>
+
+<style>
+body{
+font-family: "Tahoma", Arial, sans-serif;
+background:#f4f6f9;
+padding:20px;
+color:#222;
+}
+
+.box{
+max-width:900px;
+margin:auto;
+background:#fff;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+border-top:5px solid #1f4e79;
+}
+
+/* العناوين */
+h1{
+text-align:center;
+color:#1f4e79;
+font-size:30px;
+margin-bottom:5px;
+font-weight:800;
+letter-spacing:0.5px;
+}
+
+h2{
+text-align:center;
+color:#333;
+font-size:18px;
+margin-top:0;
+font-weight:600;
+}
+
+.section-title{
+text-align:center;
+margin:25px 0 15px;
+font-size:18px;
+font-weight:800;
+color:#1f4e79;
+border-bottom:2px solid #e0e0e0;
+display:inline-block;
+padding-bottom:5px;
+}
+
+/* النص الرئيسي */
+pre{
+white-space: pre-wrap;
+background:#f9fafc;
+padding:18px;
+border-radius:10px;
+border-right:4px solid #1f4e79;
+line-height:2;
+font-size:15px;
+}
+
+/* الحقول */
+input,button{
+width:100%;
+padding:12px;
+margin:8px 0;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:14px;
+font-family:inherit;
+}
+
+button{
+background:#1f4e79;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+border:none;
+}
+
+button:hover{
+background:#163a5c;
+}
+
+/* الرسائل */
+#msg{
+text-align:center;
+font-weight:bold;
+margin-top:10px;
+}
+
+.success{color:green}
+.error{color:red}
+
+/* الفوتر */
+.footer{
+text-align:center;
+margin-top:30px;
+font-size:13px;
+color:#555;
+line-height:1.8;
+border-top:1px solid #ddd;
+padding-top:15px;
+}
+
+.footer strong{
+color:#1f4e79;
+font-size:14px;
+}
+
+/* إبراز أسماء */
+.highlight{
+font-weight:700;
+color:#1f4e79;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>جامعة صبراتة</h1>
+<h2>كلية علوم التربية البدنية والتأهيل الحركي – الجميل</h2>
+
+<div class="section-title">ورشة عمل</div>
+
+<pre>
+ورشة: رحلة داخل الكتف  
+أساسيات | كيف يعمل؟ | وكيف يُعالج؟
+
+المحاور:
+- التشريح الوظيفي للكتف
+- الإصابات الشائعة
+- أسس التأهيل والعلاج الطبيعي
+
+الإشراف العلمي:
+<span class="highlight">د. مفيدة راشد</span>  
+<span class="highlight">د. ميلود المريمي</span>
+
+الإشراف العام:
+<span class="highlight">د. إبراهيم الشعباني</span>
+
+التقديم:
+<span class="highlight">منة الله المريمي</span>  
+<span class="highlight">ريان بركة</span>  
+<span class="highlight">رشا جاب الله</span>  
+<span class="highlight">أبرار أسعود</span>
+
+الزمان: 11:00 صباحًا  
+التاريخ: مايو 2026  
+المكان: صالة الألعاب الرياضية  
+
+المعرفة بداية التغيير
+</pre>
+
+<hr>
+
+<div class="section-title">تسجيل الحضور</div>
+
+<input id="name" placeholder="الاسم الثلاثي">
+<input id="class" placeholder="الفصل">
+<input id="id" placeholder="رقم القيد">
+
+<button onclick="send()">تسجيل</button>
+
+<p id="msg"></p>
+
+<div class="footer">
+حقوق التصميم والنشر © <span class="highlight">منة الله المريمي</span> 2026<br>
+معًا من أجل الابتكار الأكاديمي
+</div>
+
+</div>
+
+<script>
+
+let API_URL = "https://script.google.com/macros/s/AKfycbw2q-T6joQ1gKAybLcp2Ee1qEnp49XJDo9dUD8iJblNLChzil2uQcJD2vqQo1tkAXvD/exec";
+
+function send(){
+
+let name = document.getElementById("name").value.trim();
+let cls = document.getElementById("class").value.trim();
+let id = document.getElementById("id").value.trim();
+
+if(!name || !cls || !id){
+document.getElementById("msg").innerText="يرجى إكمال البيانات";
+document.getElementById("msg").className="error";
+return;
+}
+
+fetch(API_URL,{
+method:"POST",
+body: new URLSearchParams({
+name:name,
+class:cls,
+id:id
+})
+})
+.then(()=>{
+document.getElementById("msg").innerText="تم التسجيل بنجاح";
+document.getElementById("msg").className="success";
+})
+.catch(()=>{
+document.getElementById("msg").innerText="حدث خطأ أثناء التسجيل";
+document.getElementById("msg").className="error";
+});
+
+document.getElementById("name").value="";
+document.getElementById("class").value="";
+document.getElementById("id").value="";
+}
+
+</script>
+
+</body>
+</html>
